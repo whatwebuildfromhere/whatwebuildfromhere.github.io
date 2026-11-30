@@ -278,7 +278,7 @@ footer h5{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#B8
 </div>
 <figure class="podcard"><div class="podmount">
 <img src="assets/podcast/amanda-rooftop.jpg" alt="Amanda Johnson">
-<figcaption><span>Latest episode</span><b class="ep-title">Everybody Wont Be Happy For You..And Thats Ok</b><time class="ep-date" datetime="2026-11-30">November 30, 2026</time><p class="ep-desc">Not everybody will celebrate your accomplishments or support your journey, and that is okay. This one is about genuine friendships, unmet expectations, and the people who actually show up.</p></figcaption>
+<figcaption><span>Latest episode</span><b class="ep-title">Everybody Won&rsquo;t Be Happy For You. And That&rsquo;s OK</b><time class="ep-date" datetime="2026-11-30">November 30, 2026</time><p class="ep-desc">Not everybody will celebrate your accomplishments or support your journey, and that is okay. This one is about genuine friendships, unmet expectations, and the people who actually show up.</p></figcaption>
 <div class="ep-links">
 <a class="ep-listen" href="https://podcasts.apple.com/us/podcast/everybody-wont-be-happy-for-you-and-thats-ok/id6823472020?i=1000804784779" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
 <a class="ep-listen" href="https://www.youtube.com/watch?v=ANJ_8uFzjAs" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -310,6 +310,10 @@ footer h5{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#B8
 (function () {
   var FEED = "https://api.riverside.com/hosting/Id7ic8bR.rss";
   var APPLE = "https://podcasts.apple.com/us/podcast/everybody-wont-be-happy-for-you-and-thats-ok/id6823472020?i=1000804784779";
+  var TITLE_OVERRIDES = {
+    "Everybody Wont Be Happy For You..And Thats Ok": "Everybody Won’t Be Happy For You. And That’s OK",
+    "8077c9cb-6efd-4d39-8fe0-273e8254641b": "Everybody Won’t Be Happy For You. And That’s OK"
+  };
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var titleEl = document.querySelector(".ep-title");
   var dateEl = document.querySelector(".ep-date");
@@ -339,6 +343,10 @@ footer h5{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#B8
     var title = (item.querySelector("title") || {}).textContent || "";
     title = title.trim();
     if (!title) throw new Error("title");
+    var guidNode = item.getElementsByTagName("guid")[0];
+    var guid = guidNode && (guidNode.textContent || "").trim();
+    if (guid && TITLE_OVERRIDES[guid]) title = TITLE_OVERRIDES[guid];
+    else if (TITLE_OVERRIDES[title]) title = TITLE_OVERRIDES[title];
     var pub = ((item.querySelector("pubDate") || {}).textContent || "").trim();
     var pretty = formatDate(pub);
     var linkNode = item.getElementsByTagName("link")[0];
